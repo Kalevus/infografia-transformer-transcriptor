@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Transcripción y Traducción - Infografía</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a73e8, #6c8ef5);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .emoji-large {
+            font-size: 3rem;
+            margin: 0 10px;
+        }
+        
+        .section {
+            padding: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #1a73e8;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            font-size: 1.5rem;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 5px solid #1a73e8;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-content {
+            color: #555;
+        }
+        
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+        
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        .flow-number {
+            background-color: #1a73e8;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .flow-text {
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            flex-grow: 1;
+        }
+        
+        .arrow {
+            margin: 0 20px;
+            color: #1a73e8;
+            font-size: 1.5rem;
+        }
+        
+        .code-block {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+        
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .requirement-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background-color: #f0f7ff;
+            border-radius: 8px;
+        }
+        
+        .lang-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-right: 8px;
+            margin-bottom: 5px;
+        }
+        
+        .lang-es {
+            background-color: #ffcc00;
+            color: #333;
+        }
+        
+        .lang-en {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .lang-qu {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .warning {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎧 Sistema de Transcripción y Traducción de Videos</h1>
+            <p class="subtitle">Infografía completa con toda la información necesaria para que funcione</p>
+            <div style="margin-top: 20px;">
+                <span class="emoji-large">🎬</span>
+                <span class="emoji-large">🔊</span>
+                <span class="emoji-large">🌍</span>
+                <span class="emoji-large">📄</span>
+            </div>
+        </header>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> ¿Qué hace este sistema?</h2>
+            <p>Esta aplicación permite transcribir y traducir automáticamente videos de YouTube o archivos locales a tres idiomas: Español, Inglés y Quechua.</p>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-transcription"></i> Transcripción Automática</h3>
+                    <p class="card-content">Convierte el audio de videos a texto usando el modelo Whisper de OpenAI con alta precisión.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-language"></i> Traducción Inteligente</h3>
+                    <p class="card-content">Traduce las transcripciones entre español, inglés y quechua usando el modelo NLLB-200 de Facebook.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-film"></i> Subtítulos Incrustados</h3>
+                    <p class="card-content">Genera archivos SRT o videos MP4 con subtítulos incrustados listos para usar.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-cogs"></i> Requisitos del Sistema</h2>
+            
+            <div class="warning">
+                <i class="fas fa-exclamation-triangle"></i> <strong>Importante:</strong> Se requiere Python 3.8 o superior instalado en el sistema.
+            </div>
+            
+            <h3 style="margin-top: 20px; margin-bottom: 10px;">Dependencias principales:</h3>
+            <div class="requirements-grid">
+                <div class="requirement-item">
+                    <i class="fas fa-brain" style="color: #e63946;"></i>
+                    <span><strong>Whisper</strong> - Transcripción de audio</span>
+                </div>
+                <div class="requirement-item">
+                    <i class="fas fa-exchange-alt" style="color: #2a9d8f;"></i>
+                    <span><strong>Transformers</strong> - Modelos de traducción</span>
+                </div>
+                <div class="requirement-item">
+                    <i class="fas fa-download" style="color: #f4a261;"></i>
+                    <span><strong>yt-dlp / pytube</strong> - Descarga de videos</span>
+                </div>
+                <div class="requirement-item">
+                    <i class="fas fa-video" style="color: #9d4edd;"></i>
+                    <span><strong>MoviePy</strong> - Procesamiento de video</span>
+                </div>
+                <div class="requirement-item">
+                    <i class="fas fa-desktop" style="color: #4361ee;"></i>
+                    <span><strong>Gradio</strong> - Interfaz web amigable</span>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 25px; margin-bottom: 10px;">Requisitos de hardware recomendados:</h3>
+            <ul style="padding-left: 20px; color: #555;">
+                <li>CPU: 4+ núcleos</li>
+                <li>RAM: 8+ GB</li>
+                <li>GPU: NVIDIA con CUDA (opcional, acelera procesamiento)</li>
+                <li>Espacio en disco: 5+ GB para modelos</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-download"></i> Instalación Paso a Paso</h2>
+            
+            <div class="flow-container">
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-text">
+                        <strong>Crear entorno virtual (recomendado)</strong><br>
+                        <div class="code-block">
+python -m venv venv<br>
+# En Windows:<br>
+venv\Scripts\activate<br>
+# En macOS/Linux:<br>
+source venv/bin/activate
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-text">
+                        <strong>Instalar dependencias</strong><br>
+                        <p>Ejecutar el script de instalación:</p>
+                        <div class="code-block">python install_dependencies.py</div>
+                        <p>O instalar manualmente con:</p>
+                        <div class="code-block">
+pip install torch openai-whisper yt-dlp pytube<br>
+pip install transformers>=4.35.0 sentencepiece<br>
+pip install moviepy==1.0.3 imageio imageio-ffmpeg pillow<br>
+pip install numpy tqdm gradio srt
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-text">
+                        <strong>Ejecutar la aplicación</strong><br>
+                        <p>Iniciar el servidor web:</p>
+                        <div class="code-block">python transcriber_gradio.py</div>
+                        <p>La aplicación se abrirá automáticamente en tu navegador en <strong>http://127.0.0.1:7860</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-language"></i> Idiomas Soportados</h2>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 20px 0;">
+                <div style="text-align: center;">
+                    <div class="lang-badge lang-es" style="font-size: 1.2rem; padding: 10px 20px;">Español 🇪🇸</div>
+                    <p style="margin-top: 5px;">Detección y traducción</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div class="lang-badge lang-en" style="font-size: 1.2rem; padding: 10px 20px;">Inglés 🇺🇸</div>
+                    <p style="margin-top: 5px;">Detección y traducción</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div class="lang-badge lang-qu" style="font-size: 1.2rem; padding: 10px 20px;">Quechua 🏔️</div>
+                    <p style="margin-top: 5px;">Traducción desde español</p>
+                </div>
+            </div>
+            
+            <div class="warning">
+                <i class="fas fa-info-circle"></i> <strong>Nota sobre traducciones:</strong> Para inglés → quechua, el sistema primero traduce a español y luego a quechua para mayor precisión.
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-sitemap"></i> Flujo de Trabajo</h2>
+            
+            <div class="flow-container">
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-text">
+                        <strong>Entrada</strong><br>
+                        - URL de YouTube o archivo de video local (MP4, AVI, MOV, MKV)
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin: 10px 0;">
+                    <i class="fas fa-arrow-down arrow"></i>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-text">
+                        <strong>Procesamiento</strong><br>
+                        - Descarga del video (si es YouTube)<br>
+                        - Transcripción automática con Whisper<br>
+                        - Detección del idioma original
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin: 10px 0;">
+                    <i class="fas fa-arrow-down arrow"></i>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-text">
+                        <strong>Traducción (opcional)</strong><br>
+                        - Traducción al idioma seleccionado usando NLLB-200<br>
+                        - Procesamiento de segmentos de texto
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin: 10px 0;">
+                    <i class="fas fa-arrow-down arrow"></i>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">4</div>
+                    <div class="flow-text">
+                        <strong>Salida</strong><br>
+                        - Archivo SRT con subtítulos<br>
+                        - O video MP4 con subtítulos incrustados<br>
+                        - Guardado en carpeta "output/"
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-file-code"></i> Estructura de Archivos</h2>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-python"></i> install_dependencies.py</h3>
+                    <p class="card-content">Script para instalar todas las dependencias necesarias de forma automática.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-code"></i> transcriber_gradio.py</h3>
+                    <p class="card-content">Aplicación principal con interfaz web para transcribir y traducir videos.</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 25px; margin-bottom: 10px;">Carpetas generadas automáticamente:</h3>
+            <ul style="padding-left: 20px; color: #555;">
+                <li><strong>downloads/</strong> - Videos descargados de YouTube</li>
+                <li><strong>output/</strong> - Resultados finales (SRT o MP4 con subtítulos)</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> Consejos y Solución de Problemas</h2>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-exclamation-triangle"></i> Problemas comunes</h3>
+                    <ul style="padding-left: 20px; color: #555;">
+                        <li>Si falla la instalación, actualiza pip: <code>python -m pip install --upgrade pip</code></li>
+                        <li>Para errores de CUDA, instalar PyTorch sin soporte GPU</li>
+                        <li>Si yt-dlp falla, usar pytube como alternativa</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-rocket"></i> Para mejor rendimiento</h3>
+                    <ul style="padding-left: 20px; color: #555;">
+                        <li>Usar GPU NVIDIA con CUDA para procesamiento más rápido</li>
+                        <li>Cerrar otras aplicaciones que consuman mucha RAM</li>
+                        <li>Para videos largos, procesar en partes</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-hdd"></i> Gestión de espacio</h3>
+                    <ul style="padding-left: 20px; color: #555;">
+                        <li>Los modelos descargados ocupan ~3GB</li>
+                        <li>Limpiar periódicamente las carpetas downloads/ y output/</li>
+                        <li>Usar videos de menor resolución para ahorrar espacio</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="success">
+            <i class="fas fa-check-circle"></i> <strong>¡Listo para usar!</strong> Una vez instaladas todas las dependencias, podrás acceder a la interfaz web y comenzar a transcribir y traducir videos de forma sencilla.
+        </div>
+        
+        <footer>
+            <p>Sistema de Transcripción y Traducción de Videos | Compatible con YouTube y archivos locales</p>
+            <p style="margin-top: 10px;">Idiomas: Español, Inglés, Quechua | Modelos: Whisper & NLLB-200</p>
+        </footer>
+    </div>
+</body>
+</html>
